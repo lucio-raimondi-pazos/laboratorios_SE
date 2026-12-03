@@ -4,8 +4,8 @@ use ieee.std_logic_1164.all;
 entity detector is
     port (
         clk  : in  std_logic;
-        KEY1 : in  std_logic;
-        LED0 : out std_logic
+        KEY : in  std_logic;
+        salida : out std_logic
     );
 end entity detector;
 
@@ -18,8 +18,8 @@ architecture arch of detector is
         );
     end component;
 
-    signal key1_sync  : std_logic;
-    signal key1_prev  : std_logic := '0';
+    signal key_sync  : std_logic;
+    signal key_prev  : std_logic := '0';
     signal estado_led : std_logic := '0';
 
 begin
@@ -27,20 +27,18 @@ begin
     u_sync : sincronizador_2ff
         port map (
             clk           => clk,
-            entrada_async => KEY1,
-            salida_sync   => key1_sync
+            entrada_async => KEY,
+            salida_sync   => key_sync
         );
 		 
     process(clk)
     begin
         if rising_edge(clk) then
-            if (key1_prev = '1' and key1_sync = '0') then
-                estado_led <= not estado_led;
+            if (key_prev = '1' and key_sync = '0') then
+                salida <= '1';
             end if;
-            key1_prev <= key1_sync;
+            key_prev <= key_sync;
         end if;
     end process;
-
-    LED0 <= estado_led;
 
 end architecture arch;
