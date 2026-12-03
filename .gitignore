@@ -1,0 +1,16 @@
+# 1. Bloquear absolutamente todo
+*
+
+# 2. Desbloquear la lectura de todos los directorios (CRÍTICO)
+!*/
+
+# 3. Desbloquear el propio archivo de configuración
+!.gitignore
+
+# 4. Lista blanca: Especificar qué extensiones o archivos exactos querés subir
+!main.c
+!main.h
+!*.ioc
+!Makefile
+!*.vhd
+!*.bdf
